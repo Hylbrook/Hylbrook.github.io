@@ -1,5 +1,5 @@
 ---
-title: Welcome to Conor's Musings
+title: Welcome to Conor's Ramblings
 date: 2026-12-15
 description: A first post to kick things off, and a little about what this site will be.
 ---
