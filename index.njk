@@ -1,0 +1,34 @@
+---
+layout: base.njk
+title: Conor's Musings
+---
+{% set posts = collections.posts | reverse %}
+{% if posts.length %}
+  {% set latest = posts[0] %}
+  <section class="featured">
+    <p class="label">Latest article</p>
+    <a class="featured-card" href="{{ latest.url }}">
+      <time datetime="{{ latest.date | isoDate }}">{{ latest.date | readableDate }}</time>
+      <h2>{{ latest.data.title }}</h2>
+      {% if latest.data.description %}<p>{{ latest.data.description }}</p>{% endif %}
+      <span class="read-more">Read article →</span>
+    </a>
+  </section>
+
+  {% if posts.length > 1 %}
+  <section>
+    <p class="label">More articles</p>
+    <ul class="post-list">
+      {% for post in posts %}{% if not loop.first %}
+      <li>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+        {% if post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
+      </li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% else %}
+  <p>No articles yet — check back soon.</p>
+{% endif %}

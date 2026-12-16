@@ -3,9 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title }}</title>
+  <title>{% if title and title != site.title %}{{ title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  {{ content | safe }}
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="/">{{ site.title }}</a>
+      <p class="site-tagline">{{ site.description }}</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© {{ "now" | year }} Conor Enfield</div>
+  </footer>
 </body>
 </html>
